@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meraki Backup Tool</title>
+  <meta name="description" content="One-time, browser-only backup of Meraki network configurations." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>Meraki Backup Tool</h1>
+      <p class="tagline">Download a JSON snapshot of your Meraki network configuration.</p>
+      <p class="trust">
+        Your API key stays in your browser. It is sent only as a header to fetch your data and
+        is never stored, logged, or persisted. Reload this page and it's gone.
+      </p>
+    </header>
+
+    <!-- Step 1: API key -->
+    <section id="step-auth" class="step active">
+      <h2><span class="step-num">1</span> Enter your Meraki API key</h2>
+      <p class="hint">
+        You can generate a key from
+        <a href="https://dashboard.meraki.com" target="_blank" rel="noopener">your Meraki dashboard</a>
+        under <em>My Profile &rarr; API access</em>.
+      </p>
+      <form id="auth-form" autocomplete="off">
+        <label for="api-key">API key</label>
+        <input
+          id="api-key"
+          name="api-key"
+          type="password"
+          autocomplete="off"
+          spellcheck="false"
+          required
+          placeholder="Paste your Meraki API key"
+        />
+        <button type="submit" class="primary">Connect</button>
+      </form>
+      <p id="auth-error" class="error hidden"></p>
+    </section>
+
+    <!-- Step 2: Organization -->
+    <section id="step-org" class="step">
+      <h2><span class="step-num">2</span> Select an organization</h2>
+      <div id="org-loading" class="loading">Fetching organizations&hellip;</div>
+      <form id="org-form" class="hidden">
+        <label for="org-select">Organization</label>
+        <select id="org-select" required></select>
+        <div class="row">
+          <button type="button" class="secondary" data-back="step-auth">Back</button>
+          <button type="submit" class="primary">Continue</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Step 3: Networks -->
+    <section id="step-networks" class="step">
+      <h2><span class="step-num">3</span> Select networks to back up</h2>
+      <div id="networks-loading" class="loading">Fetching networks&hellip;</div>
+      <form id="networks-form" class="hidden">
+        <div class="row toolbar">
+          <input id="net-filter" type="search" placeholder="Filter networks&hellip;" />
+          <button type="button" id="select-all" class="link">Select all</button>
+          <button type="button" id="select-none" class="link">Select none</button>
+        </div>
+        <div id="network-list" class="network-list"></div>
+        <div class="row">
+          <button type="button" class="secondary" data-back="step-org">Back</button>
+          <button type="submit" class="primary">Generate backup</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Step 4: Backup in progress / done -->
+    <section id="step-backup" class="step">
+      <h2><span class="step-num">4</span> Backup</h2>
+      <div id="progress" class="progress"></div>
+      <div id="backup-done" class="hidden">
+        <p class="success">Backup complete.</p>
+        <div class="row">
+          <button type="button" id="download-btn" class="primary">Download backup file</button>
+          <button type="button" id="start-over" class="secondary">Start over</button>
+        </div>
+        <details class="summary-details">
+          <summary>What's inside this file?</summary>
+          <ul id="summary-list"></ul>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Source: <a href="https://github.com/krainey-personal/meraki-backup" target="_blank" rel="noopener">github.com/krainey-personal/meraki-backup</a>
+        &middot; Inspired by Cisco's
+        <a href="https://github.com/gve-sw/meraki-config-manager" target="_blank" rel="noopener">meraki-config-manager</a>
+      </p>
+    </footer>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
